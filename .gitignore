@@ -6,3 +6,6 @@ dist/
 *.pyc
 .env
 .corpus/
+.zyte/
+.mozilla/
+.clean/

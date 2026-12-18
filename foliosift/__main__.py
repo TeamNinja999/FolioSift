@@ -18,7 +18,7 @@ def main():
         if args.source == "-":
             html = sys.stdin.buffer.read()
         elif args.source.startswith(("https://", "http://")):
-            request = Request(args.source, headers={"User-Agent": "FolioSift/0.1"})
+            request = Request(args.source, headers={"User-Agent": "FolioSift/0.2"})
             with urlopen(request, timeout=20) as response:
                 html = response.read(10000001)
                 if len(html) > 10000000:
