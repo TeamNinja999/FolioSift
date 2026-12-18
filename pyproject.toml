@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foliosift"
+version = "0.1.0"
+description = "Extract readable text from HTML with two complementary Trafilatura passes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["trafilatura==2.4.0"]
+
+[project.optional-dependencies]
+benchmark = ["goose3==3.1.22", "readability-lxml==0.9"]
+
+[project.scripts]
+foliosift = "foliosift.__main__:main"
+
+[tool.setuptools]
+packages = ["foliosift"]
+
+[project.urls]
+Repository = "https://github.com/TeamNinja999/FolioSift"
