@@ -1,0 +1,22 @@
+name: Publish verified FolioSift 0.4.0 wheel to PyPI
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'TeamNinja999/FolioSift' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch and verify the published release
+        run: |
+          mkdir dist
+          wheel=foliosift-0.4.0-py3-none-any.whl
+          curl --fail --location --retry 3 "https://github.com/TeamNinja999/FolioSift/releases/download/v0.4.0/$wheel" -o "dist/$wheel"
+          echo "6d22b0bf023d412118023af438aca71bd341bf140a218b61fa80c38b42642c50  dist/$wheel" | sha256sum --check
+      - name: Publish using PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
