@@ -28,6 +28,18 @@ The [upstream evaluator](https://github.com/Murrough-Foley/web-content-extractio
 
 The [public comparison](PUBLIC.md) separates published results from these runs. The full local breakdown is in [wcxb.json](wcxb.json).
 
+### Run the upstream evaluator directly
+
+On 19 December 2026 the release wheel reproduced 0.9094 precision, 0.9023 recall and 0.8860 F1 on all 511 pages. Use Python 3.10+ in a clean environment from this checkout. Keep the prediction file local because it contains extracted text.
+
+```sh
+python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.4.0/foliosift-0.4.0-py3-none-any.whl
+git clone https://github.com/Murrough-Foley/web-content-extraction-benchmark .wcxb
+git -C .wcxb checkout c039d5ee9f5a3a984a0e167e63aacd04e76e78a9
+python benchmarks/wcxb_predictions.py .wcxb .wcxb/foliosift.json
+python -X utf8 .wcxb/evaluate.py --split test --results .wcxb/foliosift.json --per-type
+```
+
 ### Split audit
 
 In v0.3.0 an initial prototype used the supplied development split. Before scoring WCXB we found 137 shared nonempty URLs and 139 distinct identical HTML documents across the two splits. We discarded the prototype weights. The [training filter](context_train.py) drops development pages with missing hostnames, overlapping test hostnames or matching SHA-256 hashes of decompressed HTML. It retained 1,310 of 1,497 development pages. The two layout models learned from 109,104 sampled blocks across those pages. The earlier prose model used 5,233 blocks from the separate snippet collection.

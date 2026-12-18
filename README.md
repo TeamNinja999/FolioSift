@@ -58,6 +58,8 @@ The signal lasted several minutes before fading.
 
 ## Benchmarks
 
+[![WCXB test F1 on 511 pages. FolioSift 88.60%, rs-trafilatura 89.3%, Trafilatura recall 87.42%.](assets/wcxb.png)](benchmarks/PUBLIC.md#wcxb)
+
 **18 December 2026 · F1 scores · 2,577 pages**
 
 Scores are comparable within each column. WCXB uses word overlap, three collections use four-word sequences, and the development set uses labeled snippets.
