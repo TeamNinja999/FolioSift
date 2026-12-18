@@ -6,10 +6,10 @@ FolioSift turns static web pages into readable text. Give it a URL, saved HTML o
 
 ## Install
 
-**1. Install the wheel** with Python 3.10 or later.
+**1. Install from [PyPI](https://pypi.org/project/foliosift/)** with Python 3.10 or later.
 
 ```sh
-python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.4.0/foliosift-0.4.0-py3-none-any.whl
+python -m pip install foliosift
 ```
 
 **2. Read a page.**
