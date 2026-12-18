@@ -1,5 +1,12 @@
 # Release notes
 
+## 0.4.0 · 18 December 2026
+
+- Added a third classifier for recurring page structures, text position and section boundaries.
+- Improved selection on catalogs and multi-article pages. Skip inline hidden text and reduce duplicated paragraphs across containers.
+- Raised WCXB test F1 from 86.61% to 88.60% and Mozilla F1 from 94.92% to 96.60%.
+- Added [public scores](benchmarks/PUBLIC.md) and eight Webis evaluations. Installation and the Python API are unchanged.
+
 ## 0.3.0 · 18 December 2026
 
 - Added a layout classifier using 100 features and 115 decision trees alongside the original prose model.

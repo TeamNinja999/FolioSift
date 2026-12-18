@@ -83,11 +83,12 @@ def predict(row, trees):
 def select(blocks):
     from .context import rows
     from .layout import TREES
+    from .structure import TREES as REGIONS
     from .selection import choose
 
     # Column 33 is the first-stage score. Columns 20, 21 and 26 describe
     # membership in the prose container, anchor interval and neighbor count.
     return choose([
-        (b, row[33], predict(row, TREES), row[20], row[21], row[26])
+        (b, row[33], predict(row, TREES), row[20], row[21], row[26], predict(row, REGIONS))
         for b, row in zip(blocks, rows(blocks))
     ])

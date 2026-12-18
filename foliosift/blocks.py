@@ -47,6 +47,8 @@ class Block:
     excluded: bool
     region: str
     semantics: str
+    owner: int = 0
+    ticker: bool = False
 
 
 class Reader(HTMLParser):
@@ -70,6 +72,8 @@ class Reader(HTMLParser):
                 bool(tags & {"nav", "footer"}),
                 " ".join(sorted(tags)),
                 " ".join(f[5] for f in self.stack if f[5]),
+                next((f[1] for f in nodes if f[0] == "article"), 0),
+                any(f[6] for f in self.stack),
             ))
         self.parts.clear()
         self.linked = 0
@@ -86,7 +90,7 @@ class Reader(HTMLParser):
             attr.get(k) or "" for k in ("class", "id", "role", "itemprop")
         ).lower())
         hidden = (tag in SKIP or "hidden" in attr or attr.get("aria-hidden") == "true"
-                  or bool(re.search(r"display\s*:\s*none", attr.get("style") or "", re.I))
+                  or bool(re.search(r"(?:display\s*:\s*none|visibility\s*:\s*(?:hidden|collapse))", attr.get("style") or "", re.I))
                   or bool(self.stack and self.stack[-1][2]))
         self.counter += 1
         if len(self.stack) >= 512:
@@ -98,8 +102,9 @@ class Reader(HTMLParser):
                            r"navigation|dialog|banner|modal|sticky|hidden|breadcrumb|"
                            r"recommendations|related|more|teaser|excerpt|preview|"
                            r"body|docs|documentation|markdown|richtext|news)\b", label)
+        ticker = re.search(r"\b(?:breaking news|news ticker|trending|most popular)\b", label)
         self.stack.append((tag, self.counter, hidden, bool(GOOD.search(label)),
-                           match.group() if match else "", " ".join(hints)))
+                           match.group() if match else "", " ".join(hints), bool(ticker)))
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):

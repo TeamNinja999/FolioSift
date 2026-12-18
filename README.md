@@ -1,4 +1,4 @@
-![FolioSift v0.3.0 — Web content extraction in pure Python](assets/social.png)
+![FolioSift v0.4.0 — Web content extraction in pure Python](assets/social.png)
 
 FolioSift turns static web pages into readable text. Give it a URL, saved HTML or a pipe. Get plain text or JSON back. The extractor runs locally with Python's standard library and **zero runtime dependencies**.
 
@@ -9,7 +9,7 @@ FolioSift turns static web pages into readable text. Give it a URL, saved HTML o
 **1. Install the wheel** with Python 3.10 or later.
 
 ```sh
-python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.3.0/foliosift-0.3.0-py3-none-any.whl
+python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.4.0/foliosift-0.4.0-py3-none-any.whl
 ```
 
 **2. Read a page.**
@@ -65,25 +65,28 @@ Scores are comparable within each column. WCXB uses word overlap, three collecti
 | Extractor | WCXB | Zyte | Mozilla | CleanEval | Development |
 |:---|---:|---:|---:|---:|---:|
 | Pages | 511 | 181 | 130 | 737 | 1,018 |
-| **FolioSift 0.3.0** | 86.61% | **96.76%** | 94.92% | **90.06%** | **95.40%** |
+| **FolioSift 0.4.0** | **88.60%** | **97.53%** | **96.60%** | **90.67%** | **95.44%** |
+| FolioSift 0.3.0 | 86.61% | 96.76% | 94.92% | 90.06% | 95.40% |
 | FolioSift 0.2.0 | 84.98% | 95.95% | 94.87% | 89.19% | 95.11% |
 | Trafilatura 2.4.0 | 86.79% | 95.97% | 93.31% | 85.66% | 92.30% |
-| Trafilatura · recall | **87.42%** | 95.91% | 93.35% | 85.99% | 91.63% |
+| Trafilatura · recall | 87.42% | 95.91% | 93.35% | 85.99% | 91.63% |
 | Trafilatura · precision | 80.65% | 96.40% | 93.04% | 84.64% | 92.74% |
-| Readability-lxml 0.9 | 75.86% | 94.73% | **96.53%** | 88.62% | 87.83% |
+| Readability-lxml 0.9 | 75.86% | 94.73% | 96.53% | 88.62% | 87.83% |
 | Goose3 3.1.22 | 66.10% | 89.64% | 80.98% | 81.16% | 82.31% |
 
-**WCXB was the new test for this release.** We removed overlapping hostnames and identical HTML from the final layout training set. The other collections informed development. Bold scores mark the best result in this local comparison. No collection reached our 98% F1 goal for FolioSift.
+FolioSift led these local runs. Its largest WCXB gains came on collections (59.34% to 71.09%) and listings (67.17% to 78.68%). Product pages slipped from 76.01% to 75.76%. The Mozilla lead is only 0.07 percentage points. No significance tests were run.
 
-[Full report, data sources and reproduction steps](benchmarks/README.md) · [Results by page type](benchmarks/wcxb.json)
+**The 98% target remains open.** WCXB [reports 89.3%](https://github.com/Murrough-Foley/web-content-extraction-benchmark/tree/c039d5ee9f5a3a984a0e167e63aacd04e76e78a9#held-out-test-set-511-pages) for rs-trafilatura on the test split. We knew earlier WCXB results and used the other four collections during development. The archived Zyte AutoExtract and Diffbot predictions date to November 2019. Current commercial performance is unknown.
+
+[Public scores and eight Webis collections](benchmarks/PUBLIC.md) · [Method and reproduction steps](benchmarks/README.md) · [WCXB page types](benchmarks/wcxb.json)
 
 ## How it works
 
 1. [Parse the HTML](foliosift/blocks.py) into visible blocks, retaining their order, ancestry and link density.
-2. [Score the surrounding layout](foliosift/context.py) using headings, neighboring blocks and repeated text.
+2. [Score the surrounding layout](foliosift/context.py) using headings, neighboring blocks and [repeated layouts](foliosift/regions.py).
 3. [Select the main text](foliosift/selection.py) with different rules for prose and structured content.
 
-The extraction logic, tree training code and inference engine are original to FolioSift. Both fitted models ship in the wheel. NumPy is only needed to retrain them.
+The extraction logic, tree training code and inference engine are original to FolioSift. All three fitted models ship in the wheel. NumPy is only needed to retrain them.
 
 **Limits** · Static HTML only. Supply rendered HTML for JavaScript-driven pages. Listings and collections remain harder than articles. The CLI accepts remote pages up to 10 MB. Use trusted URLs and respect site access rules.
 

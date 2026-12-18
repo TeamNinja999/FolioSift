@@ -3,6 +3,7 @@ import re
 from collections import Counter, defaultdict
 from itertools import accumulate
 
+from .regions import region_rows
 from .rank import features, predict
 from .model import TREES
 
@@ -42,6 +43,7 @@ def rows(blocks):
     main = sum(lengths[i] for i, b in enumerate(blocks) if b.article)
     strong = [i for i, val in enumerate(prior) if val >= 2 and lengths[i] >= 70]
     first, last = (strong[0], strong[-1]) if strong else (-1, n)
+    regions = region_rows(blocks)
     for i, b in enumerate(blocks):
         hints = set(b.semantics.split())
         tags = set(b.region.split())
@@ -71,4 +73,4 @@ def rows(blocks):
                 sum(blocks[k].links for k in window),
                 sum(blocks[k].path[:-1] == b.path[:-1] for k in window),
             ))
-        yield row
+        yield row + next(regions)
