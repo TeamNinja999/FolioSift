@@ -81,31 +81,13 @@ def predict(row, trees):
 
 
 def select(blocks):
-    from .model import TREES
-    lines = []
-    seen = {}
-    compact = len(blocks) <= 12
-    for block, row in zip(blocks, features(blocks)):
-        if block.excluded or (not lines and block.tag == "h1" and not compact):
-            continue
-        if block.noise in {"comment", "comments", "commentlist"} and not block.body:
-            continue
-        if len(block.text) < 140 and (PROMPT.search(block.text) or block.noise in {
-            "byline", "author", "social", "share", "sharing", "breadcrumb", "menu"
-        }):
-            continue
-        score = predict(row, TREES)
-        # Recover short paragraphs surrounded by strong prose in the same region.
-        if row[20] and row[21] and row[26] >= 2 and block.links < .4 and not block.noise:
-            score += 1.25
-        if score < 0:
-            continue
-        parent = block.path[:-1]
-        if len(block.text) >= 60 and seen.get(block.text, parent) != parent:
-            continue
-        seen[block.text] = parent
-        lines.append(block.text)
-    if not lines and compact:
-        lines = [b.text for b in blocks if b.tag in ("p", "pre", "blockquote", "body", "div", "h2", "article", "main", "")
-                 and not (b.excluded or (b.marginal and not b.article) or b.noise or PROMPT.search(b.text))]
-    return "\n".join(lines)
+    from .context import rows
+    from .layout import TREES
+    from .selection import choose
+
+    # Column 33 is the first-stage score. Columns 20, 21 and 26 describe
+    # membership in the prose container, anchor interval and neighbor count.
+    return choose([
+        (b, row[33], predict(row, TREES), row[20], row[21], row[26])
+        for b, row in zip(blocks, rows(blocks))
+    ])

@@ -1,45 +1,44 @@
-![FolioSift — Web content extraction](assets/social.jpg)
+![FolioSift v0.3.0 — Web content extraction in pure Python](assets/social.png)
 
-<p align="center">
-  <a href="https://github.com/TeamNinja999/FolioSift/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-6847db" alt="Release v0.2.0"></a>
-  <img src="https://img.shields.io/badge/python-3.10%2B-2874b0" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/runtime_dependencies-0-008673" alt="Zero runtime dependencies">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-196e83" alt="MIT license"></a>
-</p>
+FolioSift turns static web pages into readable text. Give it a URL, saved HTML or a pipe. Get plain text or JSON back. The extractor runs locally with Python's standard library and **zero runtime dependencies**.
 
-**Get the article text from a web page.** FolioSift reads static HTML, separates paragraphs from navigation and other page clutter, and returns plain text or JSON. Saved files stay on your machine.
-
-[Install](#install) · [Python API](#python-api) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Release notes](CHANGELOG.md)
+[Install](#install) · [Python API](#python-api) · [Benchmarks](#benchmarks) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
 
 ## Install
 
-**1.** With Python 3.10 or newer, install the release.
+**1. Install the wheel** with Python 3.10 or later.
 
 ```sh
-python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.2.0/foliosift-0.2.0-py3-none-any.whl
+python -m pip install https://github.com/TeamNinja999/FolioSift/releases/download/v0.3.0/foliosift-0.3.0-py3-none-any.whl
 ```
 
-**2.** Read your first page.
+**2. Read a page.**
 
 ```sh
 python -m foliosift https://example.org
 ```
 
-**3.** Save the result, or process a local file.
+**3. Save the result.**
 
 ```sh
-foliosift https://example.org -o article.txt
-foliosift article.html --json -o article.json
+python -m foliosift https://example.org -o article.txt
 ```
 
-If the shell cannot find `foliosift`, use `python -m foliosift`. Use `-` as the input to read HTML from stdin.
+| Task | Command |
+|---|---|
+| Read a saved page | `foliosift article.html` |
+| Export JSON | `foliosift article.html --json -o article.json` |
+| Read HTML from stdin | `foliosift -` |
+| Check your version | `foliosift --version` |
+
+If your shell cannot find `foliosift`, use `python -m foliosift`.
 
 ## Python API
 
 ```python
 from foliosift import extract
 
-page = """
+html = """
 <nav>Home | Sign in</nav>
 <article>
   <p>The telescope recorded a new signal from the distant galaxy on Friday.</p>
@@ -47,46 +46,45 @@ page = """
 </article>
 <footer>Contact us</footer>
 """
-print(extract(page))
+print(extract(html))
 ```
-
-**Output**
 
 ```text
 The telescope recorded a new signal from the distant galaxy on Friday.
 The signal lasted several minutes before fading.
 ```
 
-Pass a string or bytes to `extract`. It returns a string and makes no network requests. Empty output means no main text was found.
+`extract` accepts HTML as a string or bytes and returns a string. It makes no network requests. An empty string means the extractor found no main text.
 
 ## Benchmarks
 
-**18 December 2026 · v0.2.0 · 2,066 pages across four collections**
+**18 December 2026 · F1 scores · 2,577 pages**
 
-F1 balances precision and recall. Compare scores within each column. The collections use different pages and the development set uses a different scoring method.
+Scores are comparable within each column. WCXB uses word overlap, three collections use four-word sequences, and the development set uses labeled snippets.
 
-| Extractor | CleanEval | Zyte | Mozilla | Development |
-| :--- | ---: | ---: | ---: | ---: |
-| Pages | 737 | 181 | 130 | 1,018 |
-| **FolioSift 0.2.0** | **89.19%** | 95.95% | 94.87% | **95.11%** |
-| Readability-lxml 0.9 | 88.62% | 94.73% | **96.53%** | 87.83% |
-| Trafilatura 2.4.0 · precision | 84.64% | **96.40%** | 93.04% | 92.74% |
-| Trafilatura 2.4.0 · standard | 85.66% | 95.97% | 93.31% | 92.30% |
-| Trafilatura 2.4.0 · recall | 85.99% | 95.91% | 93.35% | 91.63% |
-| Goose3 3.1.22 | 81.16% | 89.64% | 80.98% | 82.38% |
+| Extractor | WCXB | Zyte | Mozilla | CleanEval | Development |
+|:---|---:|---:|---:|---:|---:|
+| Pages | 511 | 181 | 130 | 737 | 1,018 |
+| **FolioSift 0.3.0** | 86.61% | **96.76%** | 94.92% | **90.06%** | **95.40%** |
+| FolioSift 0.2.0 | 84.98% | 95.95% | 94.87% | 89.19% | 95.11% |
+| Trafilatura 2.4.0 | 86.79% | 95.97% | 93.31% | 85.66% | 92.30% |
+| Trafilatura · recall | **87.42%** | 95.91% | 93.35% | 85.99% | 91.63% |
+| Trafilatura · precision | 80.65% | 96.40% | 93.04% | 84.64% | 92.74% |
+| Readability-lxml 0.9 | 75.86% | 94.73% | **96.53%** | 88.62% | 87.83% |
+| Goose3 3.1.22 | 66.10% | 89.64% | 80.98% | 81.16% | 82.31% |
 
-**CleanEval was held out.** FolioSift had the highest F1 of these six configurations on that collection. We trained on development annotations and refined rules after inspecting the first Zyte and Mozilla runs. These local tests do not establish an overall ranking or a 98% F1 score.
+**WCXB was the new test for this release.** We removed overlapping hostnames and identical HTML from the final layout training set. The other collections informed development. Bold scores mark the best result in this local comparison. No collection reached our 98% F1 goal for FolioSift.
 
-[Methods and first-run scores](benchmarks/README.md) · [CleanEval data](benchmarks/clean.json) · [Zyte and Mozilla data](benchmarks/independent.json) · [Development data](benchmarks/results.json)
+[Full report, data sources and reproduction steps](benchmarks/README.md) · [Results by page type](benchmarks/wcxb.json)
 
 ## How it works
 
-1. [Parse HTML](foliosift/blocks.py) with Python's standard library and group visible text into blocks.
-2. [Rank blocks](foliosift/rank.py) using shared containers, surrounding prose, punctuation and link density.
-3. Score each block with [70 small decision trees](foliosift/model.py), then keep selected paragraphs in source order.
+1. [Parse the HTML](foliosift/blocks.py) into visible blocks, retaining their order, ancestry and link density.
+2. [Score the surrounding layout](foliosift/context.py) using headings, neighboring blocks and repeated text.
+3. [Select the main text](foliosift/selection.py) with different rules for prose and structured content.
 
-FolioSift's extraction and [training algorithms](benchmarks/train.py) are original to this project. The wheel includes the fitted trees. It requires no separate models, servers or extraction libraries.
+The extraction logic, tree training code and inference engine are original to FolioSift. Both fitted models ship in the wheel. NumPy is only needed to retrain them.
 
-**Limits** · The CLI fetches static HTML up to 10 MB. Supply rendered HTML for JavaScript-only pages. Very short pages, lists and unconventional layouts can confuse the classifier. Use trusted URLs and respect site access rules.
+**Limits** · Static HTML only. Supply rendered HTML for JavaScript-driven pages. Listings and collections remain harder than articles. The CLI accepts remote pages up to 10 MB. Use trusted URLs and respect site access rules.
 
-[Contribute](CONTRIBUTING.md) · [MIT license](LICENSE) · [Report a problem](https://github.com/TeamNinja999/FolioSift/issues)
+[Contributing](CONTRIBUTING.md) · [Report an issue](https://github.com/TeamNinja999/FolioSift/issues) · [Logo](assets/logo.svg) · [Credits](NOTICE.md)

@@ -27,7 +27,7 @@ def read(page):
     errors = []
     result = {}
     for name, fn in [
-        ("FolioSift 0.2.0", lambda: sift(page)),
+        ("FolioSift 0.3.0", lambda: sift(page)),
         ("Trafilatura 2.4.0", lambda: extract(page, include_comments=False)),
         ("Trafilatura 2.4.0 precision", lambda: extract(page, favor_precision=True, include_comments=False)),
         ("Trafilatura 2.4.0 recall", lambda: extract(page, favor_recall=True, include_comments=False)),

@@ -5,11 +5,12 @@ import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from . import extract
+from . import __version__, extract
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version", version=f"FolioSift {__version__}")
     parser.add_argument("source", help="HTML path, URL or - for stdin")
     parser.add_argument("--json", action="store_true", help="include source and text")
     parser.add_argument("-o", "--output", type=Path, help="write UTF-8 to a file")
@@ -18,7 +19,7 @@ def main():
         if args.source == "-":
             html = sys.stdin.buffer.read()
         elif args.source.startswith(("https://", "http://")):
-            request = Request(args.source, headers={"User-Agent": "FolioSift/0.2"})
+            request = Request(args.source, headers={"User-Agent": f"FolioSift/{__version__}"})
             with urlopen(request, timeout=20) as response:
                 html = response.read(10000001)
                 if len(html) > 10000000:

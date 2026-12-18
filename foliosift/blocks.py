@@ -45,6 +45,8 @@ class Block:
     noise: str
     marginal: bool
     excluded: bool
+    region: str
+    semantics: str
 
 
 class Reader(HTMLParser):
@@ -66,6 +68,8 @@ class Reader(HTMLParser):
                 any(f[3] for f in self.stack), next((f[4] for f in reversed(self.stack) if f[4]), ""),
                 bool(tags & {"aside", "footer", "header", "nav", "form", "figcaption"}),
                 bool(tags & {"nav", "footer"}),
+                " ".join(sorted(tags)),
+                " ".join(f[5] for f in self.stack if f[5]),
             ))
         self.parts.clear()
         self.linked = 0
@@ -88,8 +92,14 @@ class Reader(HTMLParser):
         if len(self.stack) >= 512:
             raise ValueError("HTML exceeds 512 nesting levels")
         match = BAD.search(label) if tag not in {"html", "body", "main", "article"} else None
+        hints = re.findall(r"\b(?:main|article|story|post|entry|comment|thread|forum|"
+                           r"content|product|description|price|card|result|section|"
+                           r"title|meta|date|time|author|caption|toc|links|tags|"
+                           r"navigation|dialog|banner|modal|sticky|hidden|breadcrumb|"
+                           r"recommendations|related|more|teaser|excerpt|preview|"
+                           r"body|docs|documentation|markdown|richtext|news)\b", label)
         self.stack.append((tag, self.counter, hidden, bool(GOOD.search(label)),
-                           match.group() if match else ""))
+                           match.group() if match else "", " ".join(hints)))
 
     def handle_endtag(self, tag):
         for i in range(len(self.stack) - 1, -1, -1):

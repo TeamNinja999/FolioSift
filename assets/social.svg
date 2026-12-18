@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="FolioSift v0.3.0 — Web content extraction in pure Python">
+  <rect width="1280" height="640" fill="#F9F8F2"/>
+  <g fill="#143B32" font-family="Consolas, monospace" font-size="26">
+    <text x="76" y="86">TeamNinja999 / FolioSift</text>
+    <rect x="1052" y="44" width="152" height="58" rx="29" fill="#D5F590"/>
+    <text x="1128" y="82" text-anchor="middle" font-weight="bold">v0.3.0</text>
+  </g>
+  <path stroke="#143B32" stroke-width="2" d="M76 140H1204M76 503H1204"/>
+  <g transform="translate(86,211) scale(1.74)"><path fill="#005747" d="M0 0H128L102 29H0ZM0 42H90L64 71H0ZM0 84H52L13 128H0Z"/></g>
+  <text x="365" y="396" font-family="Arial" font-size="214" font-weight="bold" letter-spacing="-6" fill="#102F27">FolioSift</text>
+  <g fill="#143B32" font-family="Arial" font-size="34">
+    <text x="76" y="578">Web content extraction in pure Python</text>
+    <text x="1204" y="578" text-anchor="end">Zero dependencies</text>
+  </g>
+</svg>

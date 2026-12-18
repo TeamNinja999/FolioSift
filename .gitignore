@@ -9,3 +9,5 @@ dist/
 .zyte/
 .mozilla/
 .clean/
+.wcxb/
+*.npz
