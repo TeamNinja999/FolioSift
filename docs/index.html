@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FolioSift — Extract main text from HTML in Python</title>
+<meta name="description" content="Try FolioSift in your browser. Extract readable text from static HTML, filter navigation and footers, and compare benchmark results. Zero Python runtime dependencies.">
+<link rel="canonical" href="https://teamninja999.github.io/FolioSift/">
+<meta property="og:title" content="FolioSift — A Python HTML text extractor">
+<meta property="og:description" content="Paste HTML to see which text survives. Try the open-source Python extractor right in your browser.">
+<meta property="og:image" content="https://teamninja999.github.io/FolioSift/social.png">
+<meta property="og:url" content="https://teamninja999.github.io/FolioSift/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"FolioSift","programmingLanguage":"Python","version":"0.4.0","codeRepository":"https://github.com/TeamNinja999/FolioSift","license":"https://opensource.org/license/mit","url":"https://teamninja999.github.io/FolioSift/"}</script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="logo.svg" width="38" height="38" alt="">FolioSift</a><nav><a href="#install">Install</a><a href="#scores">Benchmarks</a><a class="pill" href="https://github.com/TeamNinja999/FolioSift">☆ Star on GitHub</a></nav></header>
+<main>
+<section class="intro">
+<div><small>PYTHON 3.10+ &nbsp; / &nbsp; v0.4.0 &nbsp; / &nbsp; MIT</small>
+<h1>Keep the story.<br><em>Skip the clutter.</em></h1>
+<p>Extract the main text from static HTML with a Python library and CLI that have zero runtime dependencies.</p></div>
+<svg class="print" viewBox="0 0 420 270" aria-hidden="true">
+<defs><pattern id="sea" width="54" height="12" patternUnits="userSpaceOnUse"><path d="M0 6 Q14 1 27 6 T54 6" fill="none" stroke="#005747" stroke-width="2"/></pattern></defs>
+<circle cx="272" cy="112" r="90" fill="#d5f590"/>
+<path d="M15 182H406V246H15Z" fill="url(#sea)"/>
+<path fill="#005747" d="M0 225L36 202 92 198 123 174 192 169 224 187 278 196 310 215 393 234 271 228 209 217 91 230 12 231Z"/>
+<path d="M116 180L132 65H174L190 180Z" fill="#f8f7ef" stroke="#005747" stroke-width="4"/>
+<path d="M128 95L178 79 181 101 125 120ZM122 143L184 123 187 146 119 167ZM121 62H185V70H121ZM124 37L153 16 182 37ZM146 181V166A7 7 0 0 1 160 166V181Z" fill="#005747"/>
+<path d="M136 37V62M170 37V62M153 37V62M153 20V7M231 93q13 -4 22 6 3 -12 20 -14M306 59q10 -2 16 6 6 -10 17 -10M318 136q14 -3 23 5 4 -11 20 -12" fill="none" stroke="#005747" stroke-width="4"/>
+</svg></section>
+<section class="demo" aria-label="Live HTML extractor">
+<div class="tools"><strong>Try FolioSift</strong><button id="reset">Reset sample</button><button id="run" class="pill">Extract text →</button></div>
+<div class="split"><div><label for="source">HTML INPUT</label><textarea id="source" spellcheck="false" maxlength="100000" aria-describedby="status">&lt;nav&gt;Home · Subscribe&lt;/nav&gt;
+&lt;article&gt;
+  &lt;p&gt;At low tide, the old harbor wall becomes a footpath.&lt;/p&gt;
+  &lt;p&gt;By noon, the sea covers the stones again.&lt;/p&gt;
+&lt;/article&gt;
+&lt;footer&gt;Privacy · Contact&lt;/footer&gt;</textarea></div>
+<div class="paper"><label for="out">MAIN TEXT</label><output dir="auto" id="out">At low tide, the old harbor wall becomes a footpath.
+By noon, the sea covers the stones again.</output></div></div>
+<div class="note" id="status" role="status">Sample result. Paste HTML and select Extract text. The first run downloads Python and FolioSift. Your input stays in this browser.</div>
+</section>
+<section id="install"><h2>Run it locally</h2><div class="commands"><code>python -m pip install foliosift</code><button class="pill" id="copy">Copy</button></div>
+<pre><code>from pathlib import Path
+from foliosift import extract
+
+html = Path("page.html").read_bytes()
+print(extract(html))</code></pre>
+<p>Or run <code>foliosift page.html --json</code> in your terminal. For JavaScript-driven sites, save the rendered HTML first.</p>
+<a href="https://pypi.org/project/foliosift/">PyPI package ↗</a> &nbsp; <a href="https://colab.research.google.com/github/TeamNinja999/FolioSift/blob/main/examples/quickstart.ipynb">Open in Google Colab ↗</a></section>
+<section id="scores"><h2>How much text survives?</h2>
+<p>Mean word F1 on 511 WCXB test pages. Higher scores indicate a closer match to the reference text.</p>
+<label for="group">PAGE TYPE</label> <select id="group"><option value="overall">All pages</option></select>
+<div id="bars" aria-live="polite"></div>
+<p>These are local runs. <a href="https://github.com/Murrough-Foley/web-content-extraction-benchmark">WCXB</a> reports 89.3% overall for rs-trafilatura. FolioSift trained on 1,310 filtered development pages. We knew the previous version’s test scores during development.</p>
+<a href="https://github.com/TeamNinja999/FolioSift/tree/main/benchmarks">Results, datasets and methods ↗</a></section>
+</main>
+<footer><b>FolioSift</b><a href="https://github.com/TeamNinja999/FolioSift/issues">Report a page that fails</a><a href="https://github.com/TeamNinja999/FolioSift">Source ↗</a></footer>
+</body></html>
