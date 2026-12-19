@@ -2,7 +2,7 @@
 
 FolioSift turns static web pages into readable text. Give it a URL, saved HTML or a pipe. Get plain text or JSON back. The extractor runs locally with Python's standard library and **zero runtime dependencies**.
 
-[Install](#install) · [Python API](#python-api) · [Benchmarks](#benchmarks) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
+**[Try the live demo](https://teamninja999.github.io/FolioSift/)** · [Open in Colab](https://colab.research.google.com/github/TeamNinja999/FolioSift/blob/main/examples/quickstart.ipynb) · [Install](#install) · [Python API](#python-api) · [Benchmarks](#benchmarks) · [Release notes](CHANGELOG.md) · [MIT license](LICENSE)
 
 ## Install
 
